@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated Nexoma Anime user preferences and profile metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "avatarId": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uiLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "preferredAudio": { "type": "string", "enum": ["Hindi", "English", "Japanese"] },
+        "preferredSubtitle": { "type": "string", "enum": ["English", "Hindi", "Japanese", "Off"] },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "activeProfileId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "favoriteGenres": { "type": "array", "description": "Up to 10 favorite genre names" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "avatarId", "uiLanguage", "preferredAudio", "preferredSubtitle", "theme", "createdAt", "updatedAt"]
+    },
+    "CustomProfile": {
+      "title": "CustomProfile",
+      "description": "Custom viewer profile under a user account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "avatarId": { "type": "string", "maxLength": 40 },
+        "isKids": { "type": "boolean" },
+        "uiLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "preferredAudio": { "type": "string", "enum": ["Hindi", "English", "Japanese"] },
+        "preferredSubtitle": { "type": "string", "enum": ["English", "Hindi", "Japanese", "Off"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "avatarId", "isKids", "uiLanguage", "preferredAudio", "preferredSubtitle", "createdAt", "updatedAt"]
+    },
+    "WatchlistEntry": {
+      "title": "WatchlistEntry",
+      "description": "User watchlist and favorite state for an anime or manga title.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaType": { "type": "string", "enum": ["anime", "manga"] },
+        "status": { "type": "string", "enum": ["watching", "plan_to_watch", "completed", "on_hold"] },
+        "isFavorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "userId", "mediaType", "status", "isFavorite", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Episode playback resume progress for a user.",
+      "type": "object",
+      "properties": {
+        "episodeId": { "type": "string", "maxLength": 120, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "animeId": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "progressSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["episodeId", "animeId", "userId", "progressSeconds", "durationSeconds", "completed", "createdAt", "updatedAt"]
+    },
+    "ReadingHistoryEntry": {
+      "title": "ReadingHistoryEntry",
+      "description": "Manga reading progress and bookmark status.",
+      "type": "object",
+      "properties": {
+        "mangaId": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterId": { "type": "string", "maxLength": 120, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterNumber": { "type": "number" },
+        "currentPage": { "type": "number" },
+        "totalPages": { "type": "number" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mangaId", "userId", "chapterId", "chapterNumber", "currentPage", "totalPages", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "PersonalCollection": {
+      "title": "PersonalCollection",
+      "description": "User-curated collection of favorite anime and manga IDs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 240 },
+        "itemIds": { "type": "array", "description": "Bounded up to 50 media IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "description", "itemIds", "createdAt", "updatedAt"]
+    },
+    "CatalogOverride": {
+      "title": "CatalogOverride",
+      "description": "Admin-managed licensed anime or manga catalog metadata record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaType": { "type": "string", "enum": ["anime", "manga"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleHi": { "type": "string", "maxLength": 140 },
+        "studioOrAuthor": { "type": "string", "maxLength": 80 },
+        "releaseYear": { "type": "number" },
+        "approvalStatus": { "type": "string", "enum": ["approved", "pending", "draft"] },
+        "isFeatured": { "type": "boolean" },
+        "genres": { "type": "array" },
+        "providerId": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "mediaType", "title", "studioOrAuthor", "releaseYear", "approvalStatus", "isFeatured", "genres", "providerId", "createdAt", "updatedAt"]
+    },
+    "MediaProvider": {
+      "title": "MediaProvider",
+      "description": "Authorized media provider integration configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "region": { "type": "string", "maxLength": 80 },
+        "apiBaseUrl": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["active", "sandbox", "paused"] },
+        "maxQuality": { "type": "string", "enum": ["1080p", "720p", "480p"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "region", "apiBaseUrl", "status", "maxQuality", "createdAt", "updatedAt"]
+    },
+    "PlatformNotification": {
+      "title": "PlatformNotification",
+      "description": "Licensed episode or manga chapter announcement managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "titleHi": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 280 },
+        "kind": { "type": "string", "enum": ["episode", "chapter", "watch_together"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "titleHi", "message", "kind", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Privileged admin record managed solely by the bootstrapped super-admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account settings and language/theme preferences (owner or admin only)."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/CustomProfile" },
+      "description": "Custom viewer profiles owned by the user."
+    },
+    "/users/{userId}/watchlist/{itemId}": {
+      "schema": { "$ref": "#/entities/WatchlistEntry" },
+      "description": "User watchlist and favorite anime/manga entries."
+    },
+    "/users/{userId}/watchHistory/{episodeId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "Episode playback progress and resume timestamps."
+    },
+    "/users/{userId}/readingHistory/{mangaId}": {
+      "schema": { "$ref": "#/entities/ReadingHistoryEntry" },
+      "description": "Manga reading progress and chapter bookmarks."
+    },
+    "/users/{userId}/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/PersonalCollection" },
+      "description": "User-curated personal collections of anime and manga."
+    },
+    "/catalog_overrides/{itemId}": {
+      "schema": { "$ref": "#/entities/CatalogOverride" },
+      "description": "Admin-managed catalog additions, featured flags, and approval statuses."
+    },
+    "/media_providers/{providerId}": {
+      "schema": { "$ref": "#/entities/MediaProvider" },
+      "description": "Authorized media-provider endpoints configured by admins."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/PlatformNotification" },
+      "description": "New licensed episode and chapter release notifications."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin role registry."
+    }
+  }
+}

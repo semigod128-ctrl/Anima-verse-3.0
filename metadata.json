@@ -1,0 +1,6 @@
+{
+  "name": "Nexoma Anime",
+  "description": "All-in-one licensed anime streaming, manga reading, Watch Together, and Hindi/English entertainment platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
